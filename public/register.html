@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="/dist/output.css" rel="stylesheet" />
+  <title>Register</title>
+</head>
+<body>
+  <section class="bg-white">
+    <div>
+      <a href="lpindex.html">
+        <img src="/aset/left-arrow.png" alt="tombol back" class="w-10 ml-10 mt-10" />
+      </a>
+      <img src="/aset/register login ddg.png" alt="mentahan gambar" class="w-135 ml-33 mt-15" />
+    </div>
+
+    <div class="font-Poppins">
+      <h1 class="text-3xl font-semibold ml-185 -mt-110">Register</h1>
+      <h2 class="text-1xl font-semibold ml-185 mt-2">
+        Already have an account?
+        <a href="login.html" class="ml-1 text-emerald-500 hover:underline">Login here</a>
+      </h2>
+    </div>
+
+    <div class="font-Poppins">
+      <form id="register-form" class="max-w-sm mx-auto ml-185 mt-10">
+        <div class="mb-5 -mt-5">
+          <input
+            type="text"
+            id="username"
+            class="shadow-xs bg-gray-50 border text-gray-900 text-sm rounded-lg block w-full p-2.5"
+            placeholder="Username"
+            required />
+        </div>
+
+        <div class="mb-5 -mt-3">
+          <label for="email" class="block mb-2 text-sm font-medium text-black">Your email</label>
+          <input
+            type="email"
+            id="email"
+            class="shadow-xs bg-gray-50 border text-gray-900 text-sm rounded-lg block w-full p-2.5"
+            placeholder="Email Address"
+            required />
+        </div>
+
+        <div class="mb-5 -mt-3 relative">
+  <label for="password" class="block mb-2 text-sm font-medium text-black">Password</label>
+  <input
+    type="password"
+    id="password"
+    class="shadow-xs bg-gray-50 border text-gray-900 text-sm rounded-lg block w-full p-2.5 pr-10"
+    placeholder="Password"
+    required />
+  <img
+    src="/aset/kebuka.png"
+    alt="Toggle Password"
+    id="togglePassword"
+    class="w-5 h-5 absolute right-3 top-10 cursor-pointer" />
+
+  <input
+    type="password"
+    id="confirm-password"
+    class="mt-5 shadow-xs bg-gray-50 border text-gray-900 text-sm rounded-lg block w-full p-2.5 pr-10"
+    placeholder="Confirm Password"
+    required />
+  <img
+    src="/aset/kebuka.png"
+    alt="Toggle Confirm Password"
+    id="toggleConfirm"
+    class="w-5 h-5 absolute right-3 top-[100px] cursor-pointer" />
+</div>
+
+
+
+        <div class="flex items-start mb-5">
+          <button
+            type="submit"
+            class="text-white bg-black font-medium rounded-lg text-sm w-full py-2.5 text-center">
+            Register new account
+          </button>
+        </div>
+      </form>
+
+      <h3 class="-mt-1 text-sm ml-190">Your data will be protected and will not be shared</h3>
+    </div>
+  </section>
+
+  <!-- SCRIPT: Register Logic -->
+  <script>
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // ✅ Toggle Password Visibility
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirm-password");
+    const togglePassword = document.getElementById("togglePassword");
+    const toggleConfirm = document.getElementById("toggleConfirm");
+
+    const openEye = "/aset/kebuka.png";
+    const closedEye = "/aset/ketutup.png";
+
+    togglePassword.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePassword.src = isHidden ? closedEye : openEye;
+    });
+
+    toggleConfirm.addEventListener("click", () => {
+      const isHidden = confirmPasswordInput.type === "password";
+      confirmPasswordInput.type = isHidden ? "text" : "password";
+      toggleConfirm.src = isHidden ? closedEye : openEye;
+    });
+
+    // ✅ Handle Form Submit
+    document.getElementById("register-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+
+      if (!username || !email || !password || !confirmPassword) {
+        alert("❗ Semua kolom wajib diisi.");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert("❗ Password dan konfirmasi tidak sama.");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const emailExists = users.some(user => user.email === email);
+
+      if (emailExists) {
+        alert("❌ Email sudah terdaftar.");
+        return;
+      }
+
+      users.push({ username, email, password });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("✅ Pendaftaran berhasil! Silakan login.");
+      window.location.href = "login.html";
+    });
+  });
+
+
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/dist/output.css">
+    <title>Home</title>
+</head>
+<body>
+    <!-- navbar start -->
+<nav class="bg-transparent fixed top-0 left-0 w-full flex items-center z-10">
+    <div class="container flex items-center justify-between bg-white shadow-lg px-6">
+        
+        <!-- kiri -->
+        <div class="flex items-center">
+            <h8 class="font-bold text-lg text-black block py-6 ml-2">SHOES STATION</h8>
+        </div>
+
+        <!-- kiri kelar -->
+        
+        <!-- tengah -->
+    <form class="max-w-md mx-auto flex-1">
+  <div class="relative">
+    <!-- 🔍 Ikon Search -->
+    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+      <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2"
+           viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1 0 5.5 5.5a7.5 7.5 0 0 0 11.15 11.15z" />
+      </svg>
+    </div>
+
+    <!-- 🔎 Input Search -->
+    <input
+      type="search"
+      id="default-search"
+      class="block w-full p-4 pl-10 text-sm text-white border rounded-2xl bg-gray-50 dark:bg-gray-700 dark:placeholder-gray-400"
+      placeholder="What are you looking for ?"
+      required
+    />
+
+    <!-- 🔘 Tombol Search -->
+    <button
+      type="submit"
+      class="text-white absolute right-2.5 bottom-2.5 bg-gray-600 font-medium rounded-2xl text-sm px-4 py-2 hover:bg-gray-700"
+    >
+      Search
+    </button>
+  </div>
+</form>
+
+        <!-- tengah kelar -->
+
+            <!-- kanan -->
+    <div class="flex gap-7 -mr-44">
+        <div class="relative inline-block cursor-pointer" id="cart-wrapper">
+            <img src="/aset/cart.png" alt="keranjang" class="w-6" id="cart-icon">
+            <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+        </div>
+        <!-- Ikon Notifikasi -->
+        <div class="relative inline-block">
+            <img src="/aset/bell.png" alt="Notifikasi" id="notification-icon" class="w-6 mr-32 cursor-pointer">
+        <span id="notif-badge" class="absolute -top-2 left-2 bg-red-600 text-white text-xs font-bold  px-1.5 py-0.5 rounded-full hidden">0</span>
+        </div>
+
+    </div>
+
+    <div id="profile-area" class="flex items-center cursor-pointer space-x-2 ml-20">
+            <img id="profile-image" src="/aset/pp anime .jpg" class="w-10 h-10 rounded-full object-cover" />
+            <span id="profile-name" class="text-black font-medium text-sm">Username</span>
+        </div>
+
+            <!-- kanan kelar -->
+             
+    </div>
+</nav>
+<!-- navbar end -->
+
+ <!-- buat apinya -->
+<section id="awal" class="pt-36 pb-32">
+      <div id="product" class="grid grid-cols-4 gap-2 p-10 mx-auto">
+      </div>
+</section>
+<!-- kelarrr -->
+
+
+<!-- Modal Riwayat -->
+<div id="history-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-xl w-[90%] md:w-[600px] max-h-[80vh] overflow-y-auto p-6 relative shadow-lg">
+    <button id="close-modal" class="absolute top-2 right-3 text-gray-500 hover:text-black text-xl">✕</button>
+    <h2 class="text-xl font-semibold mb-4">Riwayat Produk</h2>
+    <div id="history-list" class="space-y-4"></div>
+
+    <button id="clear-history" class="mt-2 bg-red-600 hover:bg-red-700 text-white text-sm px-4 py-2 rounded">
+  Hapus Semua Riwayat
+</button>
+  </div>
+</div>
+
+
+<!-- footer start le -->
+<div class="bg-neutral-800 w-full h-50 mt-55 pt-85 font-Poppins">
+    <section class="px-6 container mx-auto flex justify-between ">
+    <div>
+        <img src="/aset/mentahan aset ddg toko sepatu al 2.png" alt="logo tulisan"
+        class="-mt-60 w-50 ml-15">
+        <p class="-mt-1 text-1xl font-semibold text-white ml-15">100% Money Back Guarantee
+        <span class="block">Authentic.</span></p>
+    </div>
+
+    <div class="-mt-60">
+        <h13 class="font-semibold text-xl mb-4 text-white">About Us</h13>
+        <ul class="text-white space-y-2">
+            <li><a href="">Support Center</a></li>
+            <li><a href="">Customer Service</a></li>
+            <li><a href="">About Us</a></li>
+            <li><a href="">History</a></li>
+        </ul>
+    </div>
+
+    <div class="-mt-60">
+        <h13 class="font-semibold text-xl mb-4 text-white">Resource</h13>
+        <ul class="text-white space-y-2">
+            <li><a href="">Support Center</a></li>
+            <li><a href="">Customer Service</a></li>
+            <li><a href="">About Us</a></li>
+            <li><a href="">History</a></li>
+        </ul>
+    </div>
+
+    <div class="-mt-60">
+        <h13 class="font-semibold text-xl mb-4 text-white">Company</h13>
+        <ul class="text-white space-y-2">
+            <li><a href="">Support Center</a></li>
+            <li><a href="">Customer Service</a></li>
+            <li><a href="">About Us</a></li>
+            <li><a href="">History</a></li>
+        </ul>
+    </div> 
+
+    <div class="-mt-60">
+        <h13 class="font-semibold text-xl mb-4 text-white">Privacy Policy</h13>
+        <ul class="text-white space-y-2">
+            <li><a href="">Support Center</a></li>
+            <li><a href="">Customer Service</a></li>
+            <li><a href="">About Us</a></li>
+            <li><a href="">History</a></li>
+        </ul>
+    </div>
+    </section>
+</div>
+<!-- finalyy kelarrrr -->
+
+    
+</body>
+
+<script src="/public/localstorage.js">
+//     async function getDataProduct() {
+//             let res = await fetch("https://fakestoreapi.com/products/")
+
+//             let data = await res.json()
+//             let output = document.getElementById("product")
+
+//             data.forEach(element => {
+//               let card = `
+//                 <div class="w-72 h-96 bg-white rounded-2xl shadow-lg p-4 flex flex-col items-center hover:bg-gray-100 hover:scale-105 transition-transform duration-300">
+//                 <img class="w-32 h-32 object-contain mb-4" src="${element.image}" alt="${element.title}" />
+    
+//                 <h2 class="text-lg font-semibold text-gray-800">${element.title}</h2>
+    
+//                 <div class="flex items-center text-sm text-gray-500 mt-1">
+//                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-yellow-500 mr-1" fill="currentColor" viewBox="0 0 20 20">
+//                         <path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.562-.955L10 0l2.95 5.955 6.562.955-4.756 4.635 1.122 6.545z"/>
+//                     </svg>
+//                 <span>5.0</span>
+//                     <span class="ml-1 text-gray-400">(1.2k Reviews)</span>
+//                 </div>
+
+//         <div class="text-xl font-bold text-gray-800 mt-2">${element.price}</div>
+
+//     <div class="flex gap-2 mt-4 w-full">
+//       <button id="keranjang" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-200">
+//         Add to Chart
+//       </button>
+//       <button class="flex-1 bg-black text-white py-2 rounded-lg hover:bg-gray-800">
+//         Buy Now
+//       </button>
+//     </div>
+//   </div>
+// `;
+
+//                 const append = document.createElement('div')
+//                 append.innerHTML = card
+//                 output.appendChild(append)
+//             });
+//         }
+
+//     getDataProduct()
+
+</script>
+
+
+
+
+
+
+
+</html>

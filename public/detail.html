@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detail Produk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-Poppins">
+  <div class="max-w-6xl mx-auto p-6 mt-6 bg-white rounded-xl shadow-md">
+    
+    <!-- breadcrumb -->
+    <p class="text-sm text-gray-500 mb-4">
+      <a href="#" id="breadcrumb-home" class="text-gray-500 hover:underline">Home</a> /
+      <span id="breadcrumb-title" class="text-black font-medium"></span>
+    </p>
+
+
+    <button id="breadcrumb-add-cart" class="font-semibold ml-auto bg-black text-white px-3 py-2 rounded-lg text-xs hover:scale-105 hover:bg-gray-900 transition-transform duration-300">
+      Add to Chart
+    </button>
+    <!-- breadcrumb kelar -->
+
+
+
+    <div id="product-detail" class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <!-- Konten produk akan dimuat oleh JavaScript -->
+    </div>
+
+    <!-- Feedback Section -->
+     <div class="mt-20">
+  <h2 class="text-lg font-semibold mb-4">Buyer's feedback</h2>
+  <div class="flex flex-col md:flex-row gap-8">
+    
+    <!-- Rating Summary -->
+    <div class="flex flex-col items-start min-w-[200px]">
+      <div class="text-[120px] font-bold text-black leading-none flex items-end">
+        4,9 <span class="text-xl text-gray-400 ml-1 mb-1">/5</span>
+      </div>
+      <p class="text-sm text-gray-500 mb-7 mt-5">(50 New Reviews)</p>
+
+      <div class="text-sm space-y-2 -mt-40 ml-60">
+        <!-- Star rating bar -->
+        <div class="flex items-center gap-2">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7"> 5
+          <div class="w-40 h-2 bg-black rounded mx-2"></div>
+          <span>(50)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7"> 4
+          <div class="w-32 h-2 bg-black rounded mx-2"></div>
+          <span>(35)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7"> 3
+          <div class="w-16 h-2 bg-black rounded mx-2"></div>
+          <span>(3)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7"> 2
+          <div class="w-6 h-2 bg-black rounded mx-2"></div>
+          <span>(0)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7"> 1
+          <div class="w-4 h-2 bg-black rounded mx-2"></div>
+          <span>(0)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial Card -->
+    <div class="mt-5 bg-white shadow-md p-5 rounded-xl w-6xl ml-96 h-48 hover:backdrop-blur-7xl hover:scale-105 transition-transform duration-300">
+      <div class="flex justify-between mb-2">
+        <h3 class="font-semibold text-black">Kevin</h3>
+        <span class="text-sm text-black">25 October 2024</span>
+      </div>
+      <p class="text-sm text-black mb-4">"An essential tool for anyone looking to manage their tasks better."</p>
+      <div class="flex items-center justify-between">
+        <!-- Avatar -->
+        <img src="/aset/pp anime .jpg" alt="avatar" class="w-16 h-16 mt-2 rounded-xl object-cover">
+        <!-- Stars -->
+        <div class="flex gap-1">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7 mt-8">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7 mt-8">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7 mt-8">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7 mt-8">
+          <img src="/aset/star (1).png" alt="bintang" class="w-7 mt-8">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    <!-- kelarrrr -->
+
+
+<!-- sebelum produk -->
+<div class="mt-36 mb-20">
+  <h4 class="font-medium text-black text-[55px] justify-center text-center">You Might Also Like</h4>
+</div> 
+<!-- kelarr -->
+
+
+<!--buat geser geser  -->
+<div class="relative px-8">
+  <!-- Tombol Geser Kiri -->
+  <button id="scroll-left" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white border rounded-full p-2 shadow hover:bg-gray-100">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </button>
+
+  <!-- Container Produk -->
+  <div id="product" class="flex gap-6 overflow-x-auto scroll-smooth py-6"></div>
+
+  <!-- Tombol Geser Kanan -->
+  <button id="scroll-right" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white border rounded-full p-2 shadow hover:bg-gray-100">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
+</div>
+<!-- selesai -->
+
+</div>
+
+
+<!-- footer start le -->
+<div class="bg-neutral-800 w-full h-96 mt-96">
+<section class="px-6 container mx-auto flex justify-between mt">
+    <div>
+        <img src="/aset/mentahan aset ddg toko sepatu al 2.png" alt="logo tulisan"
+        class="mt-40 w-48 ml-15">
+        <p class="mt-1 text-1xl font-semibold text-white ml-15">100% Money Back Guarantee
+        <span class="block">Authentic.</span></p>
+    </div>
+
+    <div class="mt-40">
+        <h13 class="font-semibold text-xl mb-4 text-white">About Us</h13>
+        <ul class="text-white space-y-2">
+            <li><a href="">Support Center</a></li>
+            <li><a href="">Customer Service</a></li>
+            <li><a href="">About Us</a></li>
+            <li><a href="">History</a></li>
+        </ul>
+    </div>
+
+    <div class="mt-40">
+        <h13 class="font-semibold text-xl mb-4 text-white">Resource</h13>
+        <ul class="text-white space-y-2">
+            <li><a href="">Support Center</a></li>
+            <li><a href="">Customer Service</a></li>
+            <li><a href="">About Us</a></li>
+            <li><a href="">History</a></li>
+        </ul>
+    </div>
+
+    <div class="mt-40">
+        <h13 class="font-semibold text-xl mb-4 text-white">Company</h13>
+        <ul class="text-white space-y-2">
+            <li><a href="">Support Center</a></li>
+            <li><a href="">Customer Service</a></li>
+            <li><a href="">About Us</a></li>
+            <li><a href="">History</a></li>
+        </ul>
+    </div> 
+
+    <div class="mt-40">
+        <h13 class="font-semibold text-xl mb-4 text-white">Privacy Policy</h13>
+        <ul class="text-white space-y-2">
+            <li><a href="">Support Center</a></li>
+            <li><a href="">Customer Service</a></li>
+            <li><a href="">About Us</a></li>
+            <li><a href="">History</a></li>
+        </ul>
+    </div>
+</section>
+</div>
+<!-- finalyy kelarrrr -->
+
+</body>
+
+      
+        
+
+  <!-- JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      if (!id) {
+        document.getElementById("product-detail").innerHTML = "<p>Produk tidak ditemukan</p>";
+        return;
+      }
+
+  
+
+      const res = await fetch("https://fakestoreapi.com/products/" + id);
+      const product = await res.json();
+
+      document.getElementById("breadcrumb-title").textContent = product.title;
+
+      const container = document.getElementById("product-detail");
+      container.innerHTML = `
+        <!-- Gambar Produk -->
+        <div class="bg-white rounded-lg flex items-center justify-center p-6">
+          <img src="${product.image}" alt="${product.title}" class="w-80 h-80 object-contain">
+        </div>
+
+        <!-- Informasi Produk -->
+        <div>
+          <span class="bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded">🔥 Hot Product</span>
+          <h1 class="text-2xl font-bold mt-3 mb-2">${product.title}</h1>
+          <p class="text-sm text-gray-500 mb-4">Category: ${product.category}</p>
+
+          <div class="flex items-center gap-2 mb-4">
+            <img src="/aset/star (1).png" alt="bintang" class="w-6 ">
+            <span class="text-lg font-semibold">${product.rating.rate} / 5</span>
+            <span class="text-sm text-gray-500">(${product.rating.count} Reviews)</span>
+          </div>
+
+          <div class="text-xl font-bold text-gray-900 mb-2">Price: $${product.price}</div>
+          <div class="text-sm line-through text-gray-400 mb-4">$${(product.price * 1.5).toFixed(2)}</div>
+
+          <button class="w-full bg-black font-semibold text-white py-3 rounded-lg hover:scale-105 hover:bg-gray-900 transition-transform duration-300 mb-6">Buy Now</button>
+
+          <div>
+            <h2 class="text-lg font-semibold mb-2">Description</h2>
+            <p class="text-gray-700 text-justify leading-relaxed">${product.description}</p>
+          </div>
+        </div>
+      `;
+    });
+
+
+    document.addEventListener("DOMContentLoaded", getDataProduct);
+
+async function getDataProduct() {
+  const res = await fetch("https://fakestoreapi.com/products/");
+  const data = await res.json();
+  const output = document.getElementById("product");
+
+  data.forEach(element => {
+    const card = `
+      <div class="product-card w-72 h-96 bg-white rounded-2xl shadow-lg p-4 flex flex-col items-center hover:bg-gray-100 hover:scale-105 transition-transform duration-300 cursor-pointer" data-id="${element.id}">
+        <img class="w-32 h-32 object-contain mb-4" src="${element.image}" alt="${element.title}" />
+        <h2 class="text-lg font-semibold text-gray-800 text-center line-clamp-1">${element.title}</h2>
+        <div class="flex items-center text-sm text-gray-500 mt-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-yellow-500 mr-1" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.562-.955L10 0l2.95 5.955 6.562.955-4.756 4.635 1.122 6.545z"/>
+          </svg>
+          <span>5.0</span>
+          <span class="ml-1 text-gray-400">(1.2k Reviews)</span>
+        </div>
+        <div class="text-xl font-bold text-gray-800 mt-2">$${element.price}</div>
+        <div class="flex gap-2 mt-4 w-full">
+          <button class="keranjang-btn flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-200" data-id="${element.id}">
+            Add to Cart
+          </button>
+          <button class="flex-1 bg-black text-white py-2 rounded-lg hover:bg-gray-800">Buy Now</button>
+        </div>
+      </div>
+    `;
+
+    const append = document.createElement('div');
+    append.innerHTML = card;
+
+    append.querySelector(".product-card").addEventListener("click", (e) => {
+      if (e.target.closest(".keranjang-btn")) return;
+      const id = e.currentTarget.getAttribute("data-id");
+      window.location.href = `detail.html?id=${id}`;
+    });
+
+    output.appendChild(append);
+  });
+
+  output.addEventListener("click", (e) => {
+    if (e.target.classList.contains("keranjang-btn")) {
+      const id = e.target.getAttribute("data-id");
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(Number(id));
+      localStorage.setItem("cart", JSON.stringify(cart));
+      window.location.href = "keranjang.html";
+    }
+  });
+}
+
+
+
+// ➤ Fitur geser horizontal
+document.getElementById("scroll-left").addEventListener("click", () => {
+  document.getElementById("product").scrollBy({
+    left: -300,
+    behavior: "smooth"
+  });
+});
+
+document.getElementById("scroll-right").addEventListener("click", () => {
+  document.getElementById("product").scrollBy({
+    left: 300,
+    behavior: "smooth"
+  });
+});
+
+// Fungsi untuk klik "Home" pada breadcrumb
+document.addEventListener("DOMContentLoaded", () => {
+  const homeLink = document.getElementById("breadcrumb-home");
+
+  if (homeLink) {
+    homeLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.location.href = "home.html"; // Ganti dengan nama file home kamu
+    });
+  }
+});
+
+
+// breadcumb keranjang
+  document.addEventListener("DOMContentLoaded", () => {
+    // Ambil parameter ID dari URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get("id");
+
+    // Validasi: Pastikan ID ada
+    if (!id) return;
+
+    // Tombol breadcrumb
+    const addToCartBtn = document.getElementById("breadcrumb-add-cart");
+
+    // Validasi: pastikan tombol ada di halaman
+    if (addToCartBtn) {
+      addToCartBtn.addEventListener("click", () => {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // Tambahkan ke keranjang
+        cart.push(Number(id));
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        // Beri feedback ke pengguna
+        alert("Produk berhasil ditambahkan ke keranjang!");
+
+        // Opsional: redirect ke keranjang.html
+        // window.location.href = "keranjang.html";
+      });
+    }
+  });
+
+  // ➤ Alert saat tombol Buy Now diklik di halaman detail produk
+document.addEventListener("click", function (e) {
+  if (e.target && e.target.textContent === "Buy Now" && e.target.closest(".w-full")) {
+    alert("Produk berhasil di checkout, terima kasih!");
+  }
+});
+
+// ➤ Alert saat tombol Buy Now diklik di produk rekomendasi (geser-geser)
+document.addEventListener("click", function (e) {
+  if (e.target && e.target.textContent === "Buy Now" && e.target.closest(".product-card")) {
+    e.stopPropagation(); // Mencegah redirect ke detail
+    alert("Produk berhasil di checkout, terima kasih!");
+  }
+});
+
+
+
+
+  </script>
+
+</html>

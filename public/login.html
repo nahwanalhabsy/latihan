@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/dist/output.css" rel="stylesheet">
+    <title>Login</title>
+</head>
+<body>
+<section class="bg-white">
+    <div id="buat gambar">
+        <a href="register.html">
+            <img src="/aset/left-arrow.png" alt="tombol back" class="w-10 ml-10 mt-10">
+        </a>
+        <img src="/aset/register login ddg.png" alt="mentahan gambar" class="w-135 ml-33 mt-15">
+    </div>
+
+    <div id="teks" class="font-Poppins">
+        <h1 class="text-3xl font-semibold ml-185 -mt-110">Login</h1>
+        <h2 class="text-1xl font-semibold ml-185 mt-2">Don’t have an account? <a href="register.html" class="ml-1 text-emerald-500 hover:underline">Register here</a></h2>
+        
+    </div>
+
+    <div id="form input" class="font-Poppins">
+        <form class="max-w-sm mx-auto ml-185 mt-10">
+            <div class="mb-5 -mt-3">
+                <label for="email" class="block mb-2 text-sm font-medium text-black">Your email</label>
+                <input type="email" id="email" class="shadow-xs bg-gray-50 border-1 text-gray-900 text-sm rounded-lg 
+                focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:placeholder-black
+                dark:shadow-xs-light" placeholder="Email Address" required />
+            </div>
+
+            <div class="mb-5 -mt-3 relative">
+  <label for="password" class="block mb-2 text-sm font-medium text-black">Password</label>
+
+  <input
+    type="password"
+    id="password"
+    class="shadow-xs bg-gray-50 border-1 text-gray-900 text-sm rounded-lg 
+           focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 pr-10"
+    placeholder="Password Address"
+    required
+  />
+
+  <!-- Ikon mata -->
+  <img
+    src="/aset/kebuka.png"
+    id="togglePassword"
+    alt="Toggle Password"
+    class="w-5 h-5 absolute top-10 right-3 cursor-pointer"
+  />
+</div>
+
+
+
+        <div class="flex items-start mb-5">
+                <button type="submit" class="text-white bg-black focus:ring-4 focus:outline-none
+                 font-medium rounded-lg text-sm w-full py-2.5 text-center">Login</button>
+        </form>
+        </div>
+
+    
+    <h3 class="font-semibold mt-3 text-sm ml-218 text-emerald-500">Forgot password ?  </h3>
+
+    <div class="flex gap-11 ml-185 mt-5">
+  <!-- Tombol Google -->
+  <button class="flex items-center gap-2 border border-black px-9 py-2 rounded-xl">
+    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-15 h-5 -ml-5">
+    <h4 class="text-black font-medium -ml-5">Google</h4>
+  </button>
+
+  <!-- Tombol Facebook -->
+  <button class="flex items-center gap-2 border border-black px-7 py-2 rounded-xl">
+    <img src="/aset/Facebook-logo.png" alt="Facebook" class="w-15 h-10 -ml-5">
+    <h5 class="text-black font-medium -ml-2">Facebook</h5>
+  </button>
+</div>
+
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector("form");
+    const passwordField = document.getElementById("password");
+    const toggleIcon = document.getElementById("togglePassword");
+
+    // Toggle ikon mata
+    const showIcon = "/aset/kebuka.png";
+    const hideIcon = "/aset/ketutup.png";
+    let isVisible = false;
+
+    toggleIcon.addEventListener("click", () => {
+      isVisible = !isVisible;
+      passwordField.type = isVisible ? "text" : "password";
+      toggleIcon.src = isVisible ? hideIcon : showIcon;
+    });
+
+    // Proses Login
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const emailInput = document.getElementById("email").value.trim();
+      const passwordInput = document.getElementById("password").value;
+
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+
+      const userFound = users.find(user => user.email === emailInput && user.password === passwordInput);
+
+      if (userFound) {
+        alert(`✅ Selamat datang, ${userFound.username}!`);
+        localStorage.setItem("loggedInUser", JSON.stringify(userFound));
+        window.location.href = "home.html"; // Ganti dengan halaman utama kamu
+      } else {
+        alert("❌ Email atau password salah!");
+      }
+    });
+  });
+</script>
+
+    
+</body>
+</html>

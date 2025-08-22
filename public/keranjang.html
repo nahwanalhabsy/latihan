@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+  <body class="bg-gray-50 p-4 font-Poppins font-medium">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Daftar Produk -->
+    <div class="md:col-span-2 space-y-4">
+      <h2 class="text-2xl font-bold mb-2 mt-12">Keranjang</h2>
+      <label class="flex items-center gap-2 mb-2 border rounded-1xl p-4 bg-white shadow">
+        <input type="checkbox" class="mr-4" />
+        <span>Pilih Semua</span>
+      </label>
+      <ul id="cartlist" class="space-y-4"></ul>
+    </div>
+
+    <!-- Ringkasan Belanja -->
+    <div class="mt-24 border rounded p-5 bg-white shadow h-fit">
+      <h3 class="font-semibold text-lg mb-4">Ringkasan Belanja</h3>
+      <div class="flex justify-between mb-2">
+        <span>Total</span>
+        <span id="cart-total" class="font-semibold">Rp0</span>
+      </div>
+      <div class="bg-yellow-50 text-yellow-800 p-2 text-sm rounded flex items-center gap-2 mb-4">
+        🛍️ Lagi belum ada promo, nih
+      </div>
+      <button id="checkout-btn" class="bg-green-500 text-white w-full py-2 rounded font-semibold">Beli (0)</button>
+    </div>
+  </div>
+
+
+
+</body>
+
+
+ <script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const cartlist = document.getElementById("cartlist");
+    const cartTotal = document.getElementById("cart-total");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const selectAllCheckbox = document.querySelector("label input[type='checkbox']");
+    const cartIds = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cartIds.length === 0) {
+      cartlist.innerHTML = "<p class='text-gray-600'>Keranjang kosong.</p>";
+      return;
+    }
+
+    try {
+      const res = await fetch("https://fakestoreapi.com/products/");
+      const allProducts = await res.json();
+      const cartItems = allProducts.filter(p => cartIds.includes(p.id));
+
+      cartItems.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div class="bg-white p-5 rounded border shadow" data-id="${item.id}" data-price="${item.price}">
+            <div class="flex items-center mb-3">
+              <input type="checkbox" class="mr-2 market-checkbox" />
+              <span class="font-semibold text-sm flex items-center gap-2">
+                <img src="https://cdn-icons-png.flaticon.com/512/2593/2593616.png" class="w-4 h-4" />
+                Market
+              </span>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <input type="checkbox" class="mt-2 product-checkbox" data-id="${item.id}" data-price="${item.price}" />
+              <img src="${item.image}" class="w-24 h-24 object-contain" />
+              <div class="flex-1">
+                <div class="text-sm text-orange-600">Sisa 5</div>
+                <div class="font-semibold text-base leading-tight mt-1">${item.title}</div>
+              </div>
+
+              <div class="flex flex-col items-end justify-between h-full">
+                <div class="font-semibold text-lg text-right">Rp.${item.price.toLocaleString("id-ID")}</div>
+
+                <div class="flex items-center gap-4 mt-6 text-gray-500">
+                  <button title="Favorit">🤍</button>
+                  <button class="delete-btn" data-index="${index}" title="Hapus">🗑️</button>
+
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        cartlist.appendChild(li);
+
+        // Setelah menambahkan elemen ke cartlist
+const marketCheckbox = li.querySelector(".market-checkbox");
+const productCheckbox = li.querySelector(".product-checkbox");
+
+// Saat checkbox market diubah, ubah checkbox produk juga
+marketCheckbox.addEventListener("change", () => {
+  productCheckbox.checked = marketCheckbox.checked;
+  updateTotal();
+  syncSelectAll();
+});
+
+// Saat checkbox produk diubah, sinkronkan checkbox market
+productCheckbox.addEventListener("change", () => {
+  marketCheckbox.checked = productCheckbox.checked;
+  updateTotal();
+  syncSelectAll();
+});
+
+      });
+
+      updateTotal();
+
+      function updateTotal() {
+        const checked = document.querySelectorAll(".product-checkbox:checked");
+        let total = 0;
+        checked.forEach(cb => {
+          total += parseFloat(cb.dataset.price);
+        });
+        cartTotal.textContent = `Rp.${total.toLocaleString("id-ID")}`;
+        checkoutBtn.textContent = `Beli (${checked.length})`;
+      }
+
+      // Sinkronisasi otomatis antara checkbox individual dan checkbox "Pilih Semua"
+      function syncSelectAll() {
+        const allCheckboxes = document.querySelectorAll(".product-checkbox, .market-checkbox");
+        const checkedCheckboxes = document.querySelectorAll(".product-checkbox:checked, .market-checkbox:checked");
+        selectAllCheckbox.checked = allCheckboxes.length === checkedCheckboxes.length;
+      }
+
+      // Event: jika checkbox produk atau market diubah
+      cartlist.addEventListener("change", (e) => {
+        if (e.target.classList.contains("product-checkbox") || e.target.classList.contains("market-checkbox")) {
+          updateTotal();
+          syncSelectAll();
+        }
+      });
+
+      // Event: jika tombol pilih semua diubah
+      selectAllCheckbox.addEventListener("change", (e) => {
+        const semuaProduct = document.querySelectorAll(".product-checkbox");
+        const semuaMarket = document.querySelectorAll(".market-checkbox");
+
+        semuaProduct.forEach(cb => cb.checked = e.target.checked);
+        semuaMarket.forEach(cb => cb.checked = e.target.checked);
+
+        updateTotal();
+      });
+
+      // Event: tombol checkout
+      checkoutBtn.addEventListener("click", () => {
+        const checked = document.querySelectorAll(".product-checkbox:checked");
+        if (checked.length === 0) {
+          alert("❌ Silakan pilih setidaknya satu produk untuk dibeli.");
+          return;
+        }
+
+        const selectedIds = Array.from(checked).map(cb => Number(cb.dataset.id));
+        const newCart = cartIds.filter(id => !selectedIds.includes(id));
+        localStorage.setItem("cart", JSON.stringify(newCart));
+
+        alert(`✅ Checkout berhasil untuk ${selectedIds.length} produk!`);
+        location.reload();
+      });
+
+      // Event: hapus produk
+      cartlist.addEventListener("click", (e) => {
+        if (e.target.classList.contains("delete-btn")) {
+          const konfirmasi = confirm("Apakah Anda yakin ingin menghapus produk ini?");
+          if (konfirmasi) {
+            const idx = e.target.getAttribute("data-index");
+            cartIds.splice(idx, 1);
+            localStorage.setItem("cart", JSON.stringify(cartIds));
+            alert("✅ Produk berhasil dihapus dari keranjang!");
+            location.reload();
+          }
+        }
+      });
+
+    } catch (error) {
+      cartlist.innerHTML = `<p class="text-red-500">Gagal memuat data keranjang.</p>`;
+      console.error("Fetch error:", error);
+    }
+  });
+</script>
+
+
+
+
+</body>
+</html>
